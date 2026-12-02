@@ -43,3 +43,4 @@ testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-v --strict-markers"
 
+readme = "README.md"
