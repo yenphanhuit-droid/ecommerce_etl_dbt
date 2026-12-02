@@ -71,18 +71,32 @@ ecommerce_etl_dbt/
 - `ruff` mặc định KHÔNG enable rule `E402` → comment `# noqa: E402` thừa sẽ bị báo `RUF100`. Không thêm `# noqa` vào file test.
 - DummyJSON đôi lúc trả lỗi 520 / timeout → chạy lại `extract.py` là được.
 
+### Deliverable (đã xong 2026-12-02)
+- `README.md` — kiến trúc, cấu trúc thư mục, bảng mô hình dữ liệu, cách chạy, truy vấn mẫu.
+- `.gitignore` — loại `data/`, `.venv`, `target/`, `logs/`, `__pycache__`, `.pytest_cache`, `.ruff_cache`, `.user.yml`.
+- `Makefile` — target `help`, `extract`, `transform`, `load`, `dbt-run`, `dbt-test`, `dbt`, `test`, `lint`, `all`, `clean`. Lưu ý recipe bắt buộc dùng **TAB**, không phải space.
+- `pyproject.toml` — dependency + `[tool.ruff]` (select E/F/I/W/UP/B/RUF) + `[tool.pytest.ini_options]`.
+- `.github/workflows/ci.yml` — job `lint` + job `test` với matrix Python 3.9/3.11/3.13, runner `ubuntu-24.04` (đã pin cụ thể, không dùng `latest`).
+- Git: `git init` + commit `26403fc` trên branch `main`. 27 file được track, `data/` và `target/` bị ignore đúng.
+
+### Lưu ý về Markdown
+- Khối code trong Markdown cần **cặp** fence ``` mở/đóng. Thiếu cái đóng → toàn bộ nội dung phía dưới bị nuốt vào code block.
+- VS Code: gõ ``` rồi Enter sẽ tự chèn cả cặp. Kiểm tra bằng Cmd+Shift+V (preview).
+- `Makefile` không có đuôi file. Tạo bằng `touch Makefile` cho chắc.
+
 ## Việc còn làm
 
-1. **Deliverable** (mục 3 trong kế hoạch cũ):
-   - `README.md` — mô tả project, kiến trúc, cách chạy.
-   - `.gitignore` — loại `data/`, `.venv`, `target/`, `logs/`, `__pycache__`.
-   - `Makefile` — target `extract`, `transform`, `load`, `dbt`, `test`, `all`, `clean`.
-   - `pyproject.toml` — khai báo dependency + cấu hình ruff + pytest.
-   - `.github/workflows/ci.yml` — CI chạy ruff + pytest + dbt.
+1. **Push lên GitHub** để CI thực sự chạy:
+   - Tạo repo trên github.com (private nếu anh muốn).
+   - `git remote add origin https://github.com/<username>/ecommerce_etl_dbt.git`
+   - `git push -u origin main`
+   - Kiểm tra tab **Actions** trên GitHub.
 
-2. **Khởi tạo git repo** + commit lần đầu (hiện tại chưa phải git repo).
-
-3. Có thể thêm: `dbt docs generate` để sinh tài liệu data dictionary.
+2. Có thể thêm:
+   - `dbt docs generate` để sinh tài liệu data dictionary.
+   - Thêm `filterwarnings` vào `pyproject.toml` để tắt cảnh báo `NotOpenSSLWarning`.
+   - Model marts mới (ví dụ `fct_reviews`, `dim_date`).
+   - Seed CSV mẫu để demo.
 
 ## Lưu ý quan trọng
 
