@@ -79,6 +79,18 @@ ecommerce_etl_dbt/
 - `.github/workflows/ci.yml` — job `lint` + job `test` với matrix Python 3.9/3.11/3.13, runner `ubuntu-24.04` (đã pin cụ thể, không dùng `latest`).
 - Git: `git init` + commit `26403fc` trên branch `main`. 27 file được track, `data/` và `target/` bị ignore đúng.
 
+### Đã push lên GitHub (2026-12-02)
+- Repo: `https://github.com/yenphanhuit-droid/ecommerce_etl_dbt` — **PRIVATE** (anh chọn private trước, chuyển public sau được).
+- Cài `gh` CLI qua Homebrew (2.106.0), đăng nhập bằng browser → account `yenphanhuit-droid`, token scope `repo, workflow`.
+- Sửa git identity → `yenphanhuit-droid <361893533+yenphanhuit-droid@users.noreply.github.com>`; viết lại author của cả 2 commit bằng `git rebase --root --exec 'git commit --amend --reset-author --no-edit'`.
+- CI: **4/4 job PASS** — `Lint (ruff)`, `Test (pytest)` trên Python 3.9 / 3.11 / 3.13.
+
+### Lỗi CI đã gặp và cách sửa
+- `pip install -e ".[dev]"` fail: `Multiple top-level packages discovered in a flat-layout: ['ingest', 'dbt_project']`.
+  → Nguyên nhân: setuptools tự động dò package ở thư mục gốc, thấy cả `ingest/` lẫn `dbt_project/`.
+  → Sửa trong `pyproject.toml`: thêm `[build-system]` (setuptools>=64) và `[tool.setuptools] packages = ["ingest"]`.
+- `pip install -e .` sinh ra `ecommerce_etl_dbt.egg-info/` bị commit nhầm → thêm `*.egg-info/`, `build/`, `dist/` vào `.gitignore` + `git rm -r --cached`.
+
 ### Lưu ý về Markdown
 - Khối code trong Markdown cần **cặp** fence ``` mở/đóng. Thiếu cái đóng → toàn bộ nội dung phía dưới bị nuốt vào code block.
 - VS Code: gõ ``` rồi Enter sẽ tự chèn cả cặp. Kiểm tra bằng Cmd+Shift+V (preview).
@@ -86,11 +98,9 @@ ecommerce_etl_dbt/
 
 ## Việc còn làm
 
-1. **Push lên GitHub** để CI thực sự chạy:
-   - Tạo repo trên github.com (private nếu anh muốn).
-   - `git remote add origin https://github.com/<username>/ecommerce_etl_dbt.git`
-   - `git push -u origin main`
-   - Kiểm tra tab **Actions** trên GitHub.
+1. **Chuyển repo từ private → public** (tuỳ chọn, anh nói "private trước public tính sau"):
+   - Trên web: https://github.com/yenphanhuit-droid/ecommerce_etl_dbt → Settings → General → Danger Zone → "Change visibility" → Public.
+   - Hoặc: `gh repo edit --visibility public --accept-visibility-change-consequences`
 
 2. Có thể thêm:
    - `dbt docs generate` để sinh tài liệu data dictionary.
