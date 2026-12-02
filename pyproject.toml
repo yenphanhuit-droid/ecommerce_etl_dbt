@@ -3,6 +3,7 @@ name = "ecommerce-etl-dbt"
 version = "0.1.0"
 description = "Pipeline ETL cho dữ liệu ecommerce: DummyJSON -> DuckDB -> dbt"
 requires-python = ">=3.9"
+license = "MIT"
 dependencies = [
     "requests>=2.32",
     "pandas>=2.0",
@@ -41,3 +42,4 @@ ignore = [
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-v --strict-markers"
+
