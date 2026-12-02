@@ -5,7 +5,7 @@ models:
     description: "Mỗi dòng = một sản phẩm trong một đơn hàng."
     columns:
       - name: order_id
-        description: "Mã giỏ hàng, có thể trngf vì một giỏ có nhiều sản phẩm."
+        description: "Mã giỏ hàng, có thể trùng vì một giỏ có nhiều sản phẩm."
         tests:
           - not_null
       - name: customer_id
