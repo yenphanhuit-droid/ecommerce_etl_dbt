@@ -1,0 +1,21 @@
+# Môi trường Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Dữ liệu sinh ra từ pipeline
+data/raw/
+data/clean/
+data/warehouse/
+
+# dbt
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+dbt_project/.user.yml
+
+# Hệ điều hành
+.DS_Store 
