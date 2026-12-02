@@ -17,6 +17,15 @@ dev = [
     "ruff>=0.17",
 ]
 
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+# Chi dinh ro package duoc dung, tranh setuptools tu dong tim thay ca
+# "ingest" va "dbt_project" o thu muc goc (flat-layout) va bi loi.
+packages = ["ingest"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py39"
